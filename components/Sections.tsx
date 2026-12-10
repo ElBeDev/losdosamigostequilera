@@ -10,7 +10,7 @@ export function Steps({ t, lang }: { t: Dict; lang: Lang }) {
       {t.steps.map((s, i) => (
         <li key={s.n} className="step" data-reveal style={{ transitionDelay: `${i * 90}ms` }}>
           <div className="step__media">
-            <Pic name={s.image as ImageName} lang={lang} sizes="(min-width: 1000px) 24vw, (min-width: 600px) 46vw, 92vw" />
+            <Pic name={s.image as ImageName} lang={lang} sizes="(min-width: 1000px) 24vw, 46vw" mobile="96px" thumb />
             <span className="step__n" aria-hidden="true">
               {s.n}
             </span>
@@ -119,6 +119,12 @@ export function VisitBlock({ t, title, body, headingLevel = 2 }: { t: Dict; titl
         </div>
         <div className="visit__map" data-reveal>
           <iframe src={SITE.mapsEmbed} title={t.visitPage.mapTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          {/* En pantallas táctiles el mapa no atrapa el scroll: un toque abre Google Maps. */}
+          <a className="visit__map-tap" href={SITE.maps} target="_blank" rel="noopener">
+            <span>
+              <IconPin /> {t.common.directions}
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -171,7 +177,7 @@ export function Marquee({ lang, names }: { lang: Lang; names: ImageName[] }) {
   const row = (hidden: boolean) =>
     names.map((n, i) => (
       <li key={`${n}-${hidden}`} className={i % 2 ? "marquee__item marquee__item--low" : "marquee__item"} aria-hidden={hidden || undefined}>
-        <Pic name={n} lang={lang} sizes="280px" decorative={hidden} />
+        <Pic name={n} lang={lang} sizes="280px" mobile="170px" thumb decorative={hidden} />
       </li>
     ));
   return (

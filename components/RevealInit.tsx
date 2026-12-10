@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Activa la aparición suave de los elementos con [data-reveal] al entrar en pantalla. */
+/** Activa la aparición suave de [data-reveal] y pausa las animaciones que quedan fuera de pantalla. */
 export default function RevealInit() {
   const pathname = usePathname();
 
@@ -25,7 +25,22 @@ export default function RevealInit() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+
+    // Pausa las animaciones continuas (papel picado, carrusel, zoom de portada)
+    // cuando no están en pantalla: ahorra batería y CPU, sobre todo en teléfono.
+    const loops = document.querySelectorAll<HTMLElement>(".picado, .marquee, .hero__media");
+    const pause = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) (e.target as HTMLElement).toggleAttribute("data-offscreen", !e.isIntersecting);
+      },
+      { rootMargin: "120px 0px" },
+    );
+    loops.forEach((el) => pause.observe(el));
+
+    return () => {
+      io.disconnect();
+      pause.disconnect();
+    };
   }, [pathname]);
 
   return null;

@@ -4,22 +4,32 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Dict } from "@/content";
-import { href, ROUTES, SITE, type Lang, type Route } from "@/content/site";
-import { IconGlobe } from "./Icons";
+import { href, ROUTES, SITE, waLink, type Lang, type Route } from "@/content/site";
+import { IconGlobe, IconWhatsApp } from "./Icons";
 
 function routeFromPath(pathname: string): Route {
   const clean = pathname.replace(/^\/es(\/|$)/, "/").replace(/^\/|\/$/g, "");
   return (ROUTES as readonly string[]).includes(clean) ? (clean as Route) : "";
 }
 
-export default function Header({ lang, t }: { lang: Lang; t: Dict["nav"] }) {
+export default function Header({ lang, t, c }: { lang: Lang; t: Dict["nav"]; c: Dict["common"] }) {
   const pathname = usePathname();
   const route = routeFromPath(pathname);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // En teléfono la barra se esconde al bajar y vuelve al subir (el CSS solo lo aplica en móvil).
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 60);
+      if (Math.abs(y - last) > 10) {
+        setHidden(y > last && y > 320);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -58,7 +68,7 @@ export default function Header({ lang, t }: { lang: Lang; t: Dict["nav"] }) {
   );
 
   return (
-    <header className="nav" data-scrolled={scrolled || undefined} data-open={open || undefined}>
+    <header className="nav" data-scrolled={scrolled || undefined} data-open={open || undefined} data-hidden={(hidden && !open) || undefined}>
       <div className="nav__bar">
         <nav className="nav__links nav__links--left" aria-label="Primary">
           {left.map(item)}
@@ -87,9 +97,20 @@ export default function Header({ lang, t }: { lang: Lang; t: Dict["nav"] }) {
         <nav className="nav__drawer-links" aria-label="Mobile">
           {[...left, ...right].map(item)}
         </nav>
-        <a className="btn btn--primary" href={SITE.booking} target="_blank" rel="noopener">
-          {t.book}
-        </a>
+        <div className="nav__drawer-actions">
+          <a className="btn btn--primary" href={SITE.booking} target="_blank" rel="noopener">
+            {c.book}
+          </a>
+          <a className="btn btn--outline-light" href={waLink(c.waMessage)} target="_blank" rel="noopener">
+            <IconWhatsApp /> WhatsApp
+          </a>
+        </div>
+        <p className="nav__drawer-info">
+          <a href={`tel:${SITE.phoneIntl}`}>{SITE.phoneDisplay}</a>
+          <span>
+            {c.openDaily} · {c.hoursValue}
+          </span>
+        </p>
         {langSwitch}
       </div>
     </header>

@@ -39,7 +39,7 @@ export function waLink(message: string) {
   return `${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-// Registro de imágenes (public/img). Cada una existe en 1600px y en "-sm" 800px.
+// Registro de imágenes (public/img). Cada una existe en 1600px, "-sm" 800px y "-xs" 480px.
 export const IMAGES = {
   hero: { w: 1600, h: 1200, en: "Blue agave leaves in front of the patio, strung with colorful papel picado", es: "Pencas de agave azul frente al patio decorado con papel picado" },
   patio: { w: 1600, h: 1200, en: "The museum patio with the stone tahona under papel picado", es: "El patio del museo con la tahona de piedra bajo el papel picado" },
@@ -68,7 +68,6 @@ export const IMAGES = {
   sombreros: { w: 900, h: 1600, en: "A group wearing sombreros in front of the fermentation vat", es: "Un grupo con sombreros frente a la tina de fermentación" },
   "tahona-sq": { w: 1204, h: 1204, en: "The stone wheel of the tahona with visitors around", es: "La rueda de piedra de la tahona con visitantes alrededor" },
   "tour-vat": { w: 1200, h: 1200, en: "Visitors listening to the guide next to the brick pit", es: "Visitantes escuchando al guía junto al pozo de ladrillo" },
-  art: { w: 1168, h: 912, en: "Los 2 Amigos logo with confetti", es: "Logo de Los 2 Amigos con confeti" },
 } as const;
 
 export type ImageName = keyof typeof IMAGES;

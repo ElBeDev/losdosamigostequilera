@@ -4,6 +4,7 @@ import type { Dict } from "@/content";
 import { href, SITE, waLink, type ImageName, type Lang, type Route } from "@/content/site";
 import AgeGate from "./AgeGate";
 import Header from "./Header";
+import MobileBar from "./MobileBar";
 import { AgaveMark, IconFacebook, IconInstagram, IconTripadvisor, IconWhatsApp } from "./Icons";
 import PapelPicado from "./PapelPicado";
 import Pic from "./Pic";
@@ -17,12 +18,13 @@ export function Shell({ lang, t, children }: { lang: Lang; t: Dict; children: Re
         {t.common.skip}
       </a>
       <AgeGate t={t.ageGate} />
-      <Header lang={lang} t={t.nav} />
+      <Header lang={lang} t={t.nav} c={t.common} />
       <main id="main">{children}</main>
       <Footer lang={lang} t={t} />
       <a className="wa-fab" href={waLink(t.common.waMessage)} target="_blank" rel="noopener" aria-label={t.common.whatsapp}>
         <IconWhatsApp />
       </a>
+      <MobileBar t={t.common} />
       <RevealInit />
     </>
   );

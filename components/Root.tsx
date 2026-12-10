@@ -9,7 +9,7 @@ const display = Krona_One({ weight: "400", subsets: ["latin"], variable: "--font
 const label = Barlow_Condensed({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--font-label", display: "swap" });
 const body = Barlow_Semi_Condensed({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--font-body", display: "swap" });
 
-export const viewport: Viewport = { themeColor: "#0B3644", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0B3644", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 type MetaKey = keyof ReturnType<typeof getDict>["meta"];
 const KEY: Record<Route, MetaKey> = { "": "home", experience: "experience", tequilas: "tequilas", story: "story", cocktails: "cocktails", visit: "visit" };
