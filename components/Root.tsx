@@ -32,9 +32,9 @@ export function pageMeta(lang: Lang, route: Route): Metadata {
       siteName: SITE.name,
       locale: lang === "es" ? "es_MX" : "en_US",
       type: "website",
-      images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+      images: [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg", alt: SITE.name }],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: ["/og.jpg"] },
   };
 }
 

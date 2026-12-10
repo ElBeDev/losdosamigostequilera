@@ -3,8 +3,8 @@
 
 export type Lang = "en" | "es";
 
-// PENDIENTE: poner el dominio real cuando exista (o definir NEXT_PUBLIC_SITE_URL).
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/$/, "");
+// Dominio de producción (se puede sobreescribir con NEXT_PUBLIC_SITE_URL).
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://losdosamigostequila.com").replace(/\/$/, "");
 
 export const SITE = {
   name: "Los 2 Amigos Tequila Museum & Tasting Gallery",
